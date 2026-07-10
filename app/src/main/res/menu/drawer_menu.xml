@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item android:id="@+id/nav_dashboard" android:title="Dashboard" android:icon="@android:drawable/ic_menu_view" android:checked="true" />
+        <item android:id="@+id/nav_my_task" android:title="My Task" android:icon="@android:drawable/ic_menu_agenda" />
+        <item android:id="@+id/nav_internship" android:title="Internship" android:icon="@android:drawable/ic_menu_myplaces" />
+        <item android:id="@+id/nav_training" android:title="Training" android:icon="@android:drawable/ic_menu_compass" />
+        <item android:id="@+id/nav_tutorial" android:title="Tutorial" android:icon="@android:drawable/ic_media_play" />
+        <item android:id="@+id/nav_ebook" android:title="E-Book" android:icon="@android:drawable/ic_menu_add" />
+        <item android:id="@+id/nav_daily_status" android:title="Daily Status" android:icon="@android:drawable/ic_menu_today" />
+        <item android:id="@+id/nav_personal_detail" android:title="Personal Detail" android:icon="@android:drawable/ic_menu_myplaces" />
+        <item android:id="@+id/nav_documentation" android:title="Documentation" android:icon="@android:drawable/ic_menu_edit" />
+        <item android:id="@+id/nav_query" android:title="Query" android:icon="@android:drawable/ic_menu_help" />
+        <item android:id="@+id/nav_help" android:title="Help" android:icon="@android:drawable/ic_menu_help" />
+        <item android:id="@+id/nav_faq" android:title="FAQ" android:icon="@android:drawable/ic_menu_help" />
+        <item android:id="@+id/nav_logout" android:title="Logout" android:icon="@android:drawable/ic_lock_power_off" />
+    </group>
+</menu>

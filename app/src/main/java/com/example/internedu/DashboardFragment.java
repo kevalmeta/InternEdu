@@ -4,19 +4,25 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.cardview.widget.CardView;
+import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 
+import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 public class DashboardFragment extends Fragment {
+
+    private DrawerLayout drawerLayout;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
@@ -28,27 +34,61 @@ public class DashboardFragment extends Fragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        TextView tvWelcome = view.findViewById(R.id.tvWelcome);
-        Button btnLogout = view.findViewById(R.id.btnLogout);
+        drawerLayout = view.findViewById(R.id.drawerLayout);
+        ImageButton btnMenu = view.findViewById(R.id.btnMenu);
+        TextView tvUserName = view.findViewById(R.id.tvUserName);
+        NavigationView navigationView = view.findViewById(R.id.navigationView);
 
-        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
-        if (currentUser != null) {
-            FirebaseFirestore.getInstance()
-                    .collection("users")
-                    .document(currentUser.getUid())
-                    .get()
-                    .addOnSuccessListener((DocumentSnapshot doc) -> {
-                        if (doc.exists()) {
-                            String fullName = doc.getString("fullName");
-                            tvWelcome.setText("Welcome, " + fullName + "!");
-                        }
-                    });
-        }
+        btnMenu.setOnClickListener(v -> drawerLayout.openDrawer(navigationView));
 
-        btnLogout.setOnClickListener(v -> {
-            FirebaseAuth.getInstance().signOut();
-            Navigation.findNavController(view)
-                    .navigate(R.id.action_dashboardFragment_to_landingFragment);
+        setupStatCard(view, R.id.cardActiveCourses, "ACTIVE COURSES", "0");
+        setupStatCard(view, R.id.cardInternships, "INTERNSHIPS", "1");
+        setupStatCard(view, R.id.cardLiveTraining, "LIVE TRAINING", "0");
+        setupStatCard(view, R.id.cardDailyStatus, "DAILY STATUS", "0");
+        setupStatCard(view, R.id.cardQueriesRaised, "QUERIES RAISED", "0");
+
+        loadUserName(tvUserName);
+
+        navigationView.setNavigationItemSelectedListener(item -> {
+            int id = item.getItemId();
+
+            if (id == R.id.nav_dashboard) {
+                drawerLayout.closeDrawers();
+                return true;
+            } else if (id == R.id.nav_logout) {
+                FirebaseAuth.getInstance().signOut();
+                Navigation.findNavController(view)
+                        .navigate(R.id.action_dashboardFragment_to_landingFragment);
+                return true;
+            } else {
+                Toast.makeText(getContext(), item.getTitle() + " - coming soon", Toast.LENGTH_SHORT).show();
+                drawerLayout.closeDrawers();
+                return true;
+            }
         });
+    }
+
+    private void setupStatCard(View parent, int cardId, String label, String value) {
+        CardView card = parent.findViewById(cardId);
+        TextView tvLabel = card.findViewById(R.id.tvCardLabel);
+        TextView tvValue = card.findViewById(R.id.tvCardValue);
+        tvLabel.setText(label);
+        tvValue.setText(value);
+    }
+
+    private void loadUserName(TextView tvUserName) {
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        if (currentUser == null) return;
+
+        FirebaseFirestore.getInstance()
+                .collection("users")
+                .document(currentUser.getUid())
+                .get()
+                .addOnSuccessListener((DocumentSnapshot doc) -> {
+                    if (doc.exists()) {
+                        String fullName = doc.getString("fullName");
+                        tvUserName.setText(fullName != null ? fullName : "User");
+                    }
+                });
     }
 }

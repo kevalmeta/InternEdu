@@ -73,10 +73,15 @@
         android:label="Register"
         tools:layout="@layout/fragment_register">
 
+<!--        <action-->
+<!--            android:id="@+id/action_registerFragment_to_loginFragment"-->
+<!--            app:destination="@id/loginFragment"-->
+<!--            app:popUpTo="@id/landingFragment" />-->
         <action
-            android:id="@+id/action_registerFragment_to_loginFragment"
-            app:destination="@id/loginFragment"
-            app:popUpTo="@id/landingFragment" />
+            android:id="@+id/action_registerFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
     </fragment>
 
     <fragment
