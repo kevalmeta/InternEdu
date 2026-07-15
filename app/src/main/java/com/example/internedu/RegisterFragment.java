@@ -66,26 +66,6 @@ public class RegisterFragment extends Fragment {
             profile.put("mobile", mobile);
             profile.put("email", currentUser.getEmail());
 
-//            FirebaseFirestore.getInstance()
-//                    .collection("users")
-//                    .document(currentUser.getUid())
-//                    .set(profile)
-//                    .addOnCompleteListener(task -> {
-//                        progressBar.setVisibility(View.GONE);
-//                        btnSave.setEnabled(true);
-//
-//                        if (task.isSuccessful()) {
-//                            Toast.makeText(getContext(), "Registration complete! Please log in.", Toast.LENGTH_LONG).show();
-//                            // Sign out here so they log in fresh (proves credentials work)
-//                            FirebaseAuth.getInstance().signOut();
-//                            Navigation.findNavController(view)
-//                                    .navigate(R.id.action_registerFragment_to_loginFragment);
-//                        } else {
-//                            Toast.makeText(getContext(),
-//                                    "Failed to save profile: " + task.getException().getMessage(),
-//                                    Toast.LENGTH_LONG).show();
-//                        }
-//                    });
             FirebaseFirestore.getInstance()
                     .collection("users")
                     .document(currentUser.getUid())

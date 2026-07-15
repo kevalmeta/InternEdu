@@ -12,6 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.cardview.widget.CardView;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 import androidx.navigation.Navigation;
 
 import com.google.android.material.navigation.NavigationView;
@@ -42,10 +43,9 @@ public class DashboardFragment extends Fragment {
         btnMenu.setOnClickListener(v -> drawerLayout.openDrawer(navigationView));
 
         setupStatCard(view, R.id.cardActiveCourses, "ACTIVE COURSES", "0");
-        setupStatCard(view, R.id.cardInternships, "INTERNSHIPS", "1");
+        setupStatCard(view, R.id.cardInternships, "INTERNSHIPS", "0"); // placeholder until Firestore responds
+        loadInternshipCount(view);
         setupStatCard(view, R.id.cardLiveTraining, "LIVE TRAINING", "0");
-        setupStatCard(view, R.id.cardDailyStatus, "DAILY STATUS", "0");
-        setupStatCard(view, R.id.cardQueriesRaised, "QUERIES RAISED", "0");
 
         loadUserName(tvUserName);
 
@@ -59,6 +59,21 @@ public class DashboardFragment extends Fragment {
                 FirebaseAuth.getInstance().signOut();
                 Navigation.findNavController(view)
                         .navigate(R.id.action_dashboardFragment_to_landingFragment);
+                return true;
+            } else if (id == R.id.nav_internship) {
+                drawerLayout.closeDrawers();
+                Navigation.findNavController(view)
+                        .navigate(R.id.action_dashboardFragment_to_internshipFragment);
+                return true;
+            } else if (id == R.id.nav_training) {
+                drawerLayout.closeDrawers();
+                Navigation.findNavController(view)
+                        .navigate(R.id.action_dashboardFragment_to_trainingFragment);
+                return true;
+            } else if (id == R.id.nav_personal_detail) {
+                drawerLayout.closeDrawers();
+                Navigation.findNavController(view)
+                        .navigate(R.id.action_dashboardFragment_to_personalDetailFragment);
                 return true;
             } else {
                 Toast.makeText(getContext(), item.getTitle() + " - coming soon", Toast.LENGTH_SHORT).show();
@@ -89,6 +104,23 @@ public class DashboardFragment extends Fragment {
                         String fullName = doc.getString("fullName");
                         tvUserName.setText(fullName != null ? fullName : "User");
                     }
+                });
+    }
+
+    private void loadInternshipCount(View view) {
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        if (currentUser == null) return;
+
+        FirebaseFirestore.getInstance()
+                .collection("users")
+                .document(currentUser.getUid())
+                .collection("enrollments")
+                .get()
+                .addOnSuccessListener(querySnapshot -> {
+                    int count = querySnapshot.size();
+                    CardView card = view.findViewById(R.id.cardInternships);
+                    TextView tvValue = card.findViewById(R.id.tvCardValue);
+                    tvValue.setText(String.valueOf(count));
                 });
     }
 }
